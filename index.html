@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        padding: 0px;
+        margin: 0px;
+      }
+    </style>
+</head>
+<body>
+  <header 
+  style="
+    width: full;
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 16px 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Segoe UI', sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-bottom: 20px;
+  "
+>
+  <div 
+    style="
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    "
+  >
+  🛒 <span style="
+    color:#facc15;
+    font-weight: 400;">Shop-Ease</span>
+  </div>
+
+  <nav>
+    <ul 
+      style="
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+      "
+    >
+      <li 
+        style="
+          cursor: pointer;
+          font-size: 16px;
+          font-weight: 500;
+          transition: color 0.3s;
+        "
+        onmouseover="this.style.color='#facc15'"
+        onmouseout="this.style.color='white'"
+      >Home</li>
+
+      <li 
+        style="
+          cursor: pointer;
+          font-size: 16px;
+          font-weight: 500;
+          transition: color 0.3s;
+        "
+        onmouseover="this.style.color='#facc15'"
+        onmouseout="this.style.color='white'"
+      >Products</li>
+
+      <li 
+        style="
+          cursor: pointer;
+          font-size: 16px;
+          font-weight: 500;
+          transition: color 0.3s;
+        "
+        onmouseover="this.style.color='#facc15'"
+        onmouseout="this.style.color='white'"
+      >Service</li>
+    </ul>
+  </nav>
+
+  <div 
+    style="
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    "
+  >
+    <input 
+      type="text" 
+      placeholder="Search..."
+      style="
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+      "
+    />
+
+    <button 
+      style="
+        background: #facc15;
+        color: #333;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      "
+      onmouseover="this.style.background='#fde047'"
+      onmouseout="this.style.background='#facc15'"
+    >
+      Login
+    </button>
+  </div>
+  
+</header>
+
+  <main>
+    <section style="display: flex; flex-wrap: wrap;">
+    </section>
+  </main>
+
+<script>
+    async function fetchproducts(){
+      try{
+        const res = await fetch('https://fakestoreapi.com/products')
+        const upres = await res.json()
+
+        upres.forEach(product => {
+        console.log(product)
+        const div = document.createElement('div')
+        div.innerHTML = `<div
+  style="
+    margin-left:60px;
+    width: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+  "
+  onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'"
+  onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.15)'"
+>
+  <div style="position: relative;">
+    <img
+      src="${product.image}"
+      style="
+      height:200px;
+      "
+    />
+    <span
+      style="
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(255,255,255,0.85);
+        color: #333;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+      "
+      >⭐ ${product.rating.rate}</span
+    >
+  </div>
+  <div style="padding: 16px;">
+    <h3 style="font-size: 18px; margin: 0 0 8px; color: #111;">
+      ${product.title}
+    </h3>
+    <p style="font-size: 14px; color: #555; margin: 0 0 12px;">
+      ${product.description}
+    </p>
+
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+      "
+    >
+      <span style="font-size: 20px; font-weight: bold; color: #4f46e5;">
+        ${product.price}
+      </span>
+      <button
+        style="
+          background: #4f46e5;
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          padding: 8px 14px;
+          font-size: 14px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          transition: background 0.3s;
+        "
+        onmouseover="this.style.background='#4338ca'"
+        onmouseout="this.style.background='#4f46e5'"
+      >
+        🛒 Add to Cart
+      </button>
+    </div>
+  </div>
+</div>`
+document.querySelector('section').appendChild(div)
+        })
+    }
+    catch(err){
+      console.log('error',err)
+    }
+  }
+  fetchproducts()
+    
+     
+
+
+</script>
+</body>
+</html>
